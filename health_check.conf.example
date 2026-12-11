@@ -1,5 +1,18 @@
-# Copy to /etc/health_check.conf and edit.
+# health_check configuration. install.sh copies this to /etc/health_check.conf
+# Edit with: sudo nano /etc/health_check.conf
+
+# FAIL when any filesystem is this % full or more
 DISK_WARN=80
+
+# FAIL when memory used is this % or more
 MEM_WARN=90
-SERVICES="sshd cron nginx"
+
+# systemd services that must be running, separated by spaces.
+# "auto" = detect ssh/sshd and cron/crond. Example for a web server:
+# SERVICES="ssh cron nginx"
+SERVICES=auto
+
 LOG_FILE=/var/log/health_check.log
+
+# Mount points to ignore in the disk check, separated by spaces
+EXCLUDE_MOUNTS=""

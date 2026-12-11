@@ -16,7 +16,7 @@
 5. Record the baseline:
    ```bash
    uname -r; uptime; df -h; systemctl --failed
-   sudo health_check.sh -c /etc/health_check.conf; echo "exit=$?"
+   sudo health_check.sh -c /etc/health_check.conf; echo "exit code: $?"
    ```
 6. If the server sits behind a load balancer, drain it first.
 

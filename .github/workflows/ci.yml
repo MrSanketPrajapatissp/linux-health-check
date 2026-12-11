@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  lint-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck health_check.sh install.sh uninstall.sh
+      - name: Run the health check (exit code must be 0 or 1)
+        run: |
+          set +e
+          sudo ./health_check.sh -c health_check.conf.example
+          rc=$?
+          echo "exit code $rc"
+          [ $rc -le 1 ]
+      - name: Install and uninstall
+        run: |
+          sudo ./install.sh
+          test -x /usr/local/bin/health_check.sh
+          test -f /etc/cron.d/health_check
+          sudo ./uninstall.sh
