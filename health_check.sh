@@ -42,7 +42,9 @@ fi
 unit_exists() { systemctl list-unit-files "$1.service" "$1.socket" 2>/dev/null | grep -q "^$1\."; }
 if [[ "$SERVICES" == "auto" ]]; then
   SERVICES=""
-  for u in ssh sshd cron crond; do unit_exists "$u" && SERVICES+="$u "; done
+  # first name that exists wins (Ubuntu also has "sshd" as an alias of "ssh")
+  for u in ssh sshd; do unit_exists "$u" && { SERVICES+="$u "; break; }; done
+  for u in cron crond; do unit_exists "$u" && { SERVICES+="$u "; break; }; done
 fi
 
 HOST=$(uname -n)
