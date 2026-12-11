@@ -1,0 +1,3 @@
+# /etc/cron.d/health_check - run every 5 minutes as root
+# m   h  dom mon dow user command
+*/5   *  *   *   *   root /usr/local/bin/health_check.sh -c /etc/health_check.conf >/dev/null 2>&1

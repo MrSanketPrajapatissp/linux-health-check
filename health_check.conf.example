@@ -1,0 +1,5 @@
+# Copy to /etc/health_check.conf and edit.
+DISK_WARN=80
+MEM_WARN=90
+SERVICES="sshd cron nginx"
+LOG_FILE=/var/log/health_check.log

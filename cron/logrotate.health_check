@@ -1,0 +1,7 @@
+/var/log/health_check.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+}
